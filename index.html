@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102f65">
+  <meta name="description" content="ソレイユ杯のチームバランスガイド。Aグループ・Bグループの人数を選ぶと、ハンディポイントと適用制限を確認できます。">
+  <title>ソレイユ杯｜チームバランスガイド</title>
+  <link rel="canonical" href="https://drill6621.github.io/soleil-cup-app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="ソレイユ杯">
+  <meta property="og:title" content="ソレイユ杯｜チームバランスガイド">
+  <meta property="og:description" content="人数を選ぶだけで、ハンディポイントと乗り物・カスタム制限を確認。デュオ・トリオ・スクワッド対応、ログイン不要。">
+  <meta property="og:url" content="https://drill6621.github.io/soleil-cup-app/">
+  <meta property="og:image" content="https://drill6621.github.io/soleil-cup-app/assets/team-balance-guide.png?v=20261202-12">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="853">
+  <meta property="og:image:alt" content="ソレイユ杯 チームバランスガイド。Aグループ2pt・Bグループ1ptと、対戦形式別の適用制限。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ソレイユ杯｜チームバランスガイド">
+  <meta name="twitter:description" content="人数を選ぶだけで、ハンディポイントと乗り物・カスタム制限を確認。デュオ・トリオ・スクワッド対応、ログイン不要。">
+  <meta name="twitter:image" content="https://drill6621.github.io/soleil-cup-app/assets/team-balance-guide.png?v=20261202-12">
+  <meta name="twitter:image:alt" content="ソレイユ杯 チームバランスガイド。Aグループ2pt・Bグループ1ptと、対戦形式別の適用制限。">
+  <link rel="stylesheet" href="./styles.css?v=20261202-15">
+  <script type="module" src="./app.js?v=20261202-14"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="ソレイユ杯 トップ">
+        <span class="logo-window"><img src="./assets/rules-dec01.jpg" alt="ソレイユ杯ロゴ" width="1280" height="853"></span>
+      </a>
+      <span class="header-tag">チーム編成サポート</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">SOLEIL CUP / TEAM BALANCE GUIDE</p>
+      <h1 id="page-title" class="hero-heading"><span class="hero-heading__event">ソレイユ杯</span><span class="sr-only">｜</span><span class="hero-heading__tool">チームバランスガイド</span></h1>
+      <p class="intro-copy">対戦形式とグループの人数を選ぶと、<br class="mobile-break">ハンディポイントと適用制限を確認できます。</p>
+      <p class="rule-status"><span class="status-icon" aria-hidden="true">✓</span>12月1日確定ルール</p>
+      <nav class="intro-links" aria-label="ページ内メニュー">
+        <a href="#setup-title">編成を確認する</a>
+        <a href="#game-rules">大会ルールを見る</a>
+      </nav>
+    </section>
+
+    <div class="calculator-grid">
+      <section class="panel setup-panel" aria-labelledby="setup-title">
+        <div class="panel-heading"><h2 id="setup-title" class="section-title">チーム編成</h2><button id="reset" class="reset-button" type="button">リセット</button></div>
+        <fieldset class="mode-fieldset">
+          <legend>対戦形式</legend>
+          <div class="mode-options">
+            <div class="mode-option"><input type="radio" name="mode" id="mode-2" value="2"><label for="mode-2"><span>デュオ</span><small>2人</small></label></div>
+            <div class="mode-option"><input type="radio" name="mode" id="mode-3" value="3"><label for="mode-3"><span>トリオ</span><small>3人</small></label></div>
+            <div class="mode-option"><input type="radio" name="mode" id="mode-4" value="4" checked><label for="mode-4"><span>スクワッド</span><small>4人</small></label></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="count-fieldset count-fieldset--b">
+          <legend><span>Aグループ</span><span class="point-badge">2pt / 人</span></legend>
+          <p class="field-help">Aグループの人数を選択</p>
+          <div id="b-options" class="count-options" aria-label="Aグループの人数"></div>
+          <p id="b-selection" class="selection-count">Aグループ：0人を選択中</p>
+        </fieldset>
+
+        <fieldset class="count-fieldset count-fieldset--c">
+          <legend><span>Bグループ</span><span class="point-badge">1pt / 人</span></legend>
+          <p class="field-help">Bグループの人数を選択</p>
+          <div id="c-options" class="count-options" aria-label="Bグループの人数"></div>
+          <p id="c-selection" class="selection-count">Bグループ：0人を選択中</p>
+        </fieldset>
+
+        <aside id="group-definition" class="group-definition" aria-label="Bグループの対象と案内資料">
+          <p>運営判断により、プラベクラン・チームに所属している方、または所属歴がある方は、Bグループとして扱います。</p>
+          <div class="group-guide-links">
+            <a href="./assets/group-roster.png?v=20261202-12" target="_blank" rel="noopener">A・Bグループの対象者一覧を見る<span class="sr-only">（新しいタブで開きます）</span></a>
+            <a href="./assets/team-balance-guide.png?v=20261202-12" target="_blank" rel="noopener">ハンディポイント・制限表を見る<span class="sr-only">（新しいタブで開きます）</span></a>
+          </div>
+        </aside>
+
+        <p class="input-help">グループは対象者一覧と上記の運営指定をご確認ください。ご自身のグループが不明な場合は運営にご確認ください。</p>
+        <div class="remaining"><span><strong>その他のメンバー</strong><small>残りの人数を自動計算 · 0 pt / 人</small></span><span class="remaining-count"><output id="zero-count">4</output><span>人</span></span></div>
+        <p id="input-help" class="input-help">合計が定員を超える人数は選択できません。</p>
+        <p id="change-note" class="sr-only" role="status"></p>
+      </section>
+
+      <section class="result-panel" aria-labelledby="result-title">
+        <div class="score-card">
+          <div class="score-heading"><h2 id="result-title" class="section-title">合計ハンディポイント</h2><span id="mode-name" class="mode-pill" data-mode="4">スクワッド / 4人</span></div>
+          <p class="score"><output id="total-points">0</output><span>pt</span></p>
+          <p id="calculation" class="calculation">Aグループ 0人 × 2pt ＋ Bグループ 0人 × 1pt</p>
+          <div class="composition" aria-label="チームの人数内訳"><span id="composition-b">Aグループ 0人</span><span id="composition-c">Bグループ 0人</span><span id="composition-zero">その他 4人</span></div>
+        </div>
+        <div id="restriction-card" class="restriction-card" data-state="none">
+          <div class="restriction-heading"><h2 class="section-title">ポイントに応じた制限</h2></div>
+          <p id="restriction-scope" class="restriction-scope" hidden>チーム全員に適用</p>
+          <p id="restriction-status" class="restriction-status">制限なし</p>
+          <ul id="restrictions" hidden></ul>
+          <p id="restriction-note" class="restriction-note">大会ルール・共通ルールはすべてのチームに適用されます。</p>
+        </div>
+        <p class="result-footnote">参加前に、<strong>乗り物・カスタム制限の有無</strong>を必ずご確認ください。</p>
+        <section id="sr-mode-rule" class="sr-mode-rule" data-state="limit" aria-labelledby="sr-rule-title">
+          <h3 id="sr-rule-title">SRの使用ルール</h3>
+          <p id="sr-rule-value" class="sr-rule-value">SRは各チーム1人まで</p>
+          <p id="sr-rule-note" class="sr-rule-note">トリオ・スクワッドに適用されます。</p>
+        </section>
+        <p id="result-announcement" class="sr-only" aria-live="polite" aria-atomic="true">合計ハンディポイントは0です。その他4人。制限なし。</p>
+      </section>
+    </div>
+
+    <section class="reference-section" aria-label="大会ルールと計算方法">
+      <section id="game-rules" class="game-rules" aria-labelledby="game-rules-title">
+        <h2 id="game-rules-title" class="section-title">大会ルール</h2>
+        <ul class="rules-basics">
+          <li><strong>禁止項目にないものは、購入・使用可能です。</strong></li>
+          <li>スキル・乗り物はゲーム内で制限します。</li>
+        </ul>
+        <div class="weapon-rules-grid">
+          <section class="weapon-rule-card weapon-rule-card--allowed" aria-labelledby="allowed-weapons-title">
+            <h3 id="allowed-weapons-title">使用可能武器</h3>
+            <p class="weapon-categories">AR / SMG / LMG</p>
+            <p class="sr-limit-callout">
+              <strong><span>SRは</span><span>各チーム1人まで</span></strong>
+              <span class="sr-duo-exception">※デュオはSR禁止</span>
+            </p>
+            <ul class="weapon-conditions">
+              <li>蘇生後のハンドガンはOK</li>
+            </ul>
+          </section>
+          <section class="weapon-rule-card weapon-rule-card--banned" aria-labelledby="banned-weapons-title">
+            <h3 id="banned-weapons-title">使用禁止</h3>
+            <p class="weapon-main-ban"><span class="weapon-ban-icon" aria-hidden="true">🚫</span><strong>オペスキ（金武器）・スコストは<span class="weapon-ban-keyword">すべて禁止</span></strong></p>
+            <p class="weapon-ban-examples">ピュリファイアー、アナイアレーター、UAV、ステルスヘリなど</p>
+            <ul class="weapon-bans">
+              <li><span class="weapon-ban-icon" aria-hidden="true">🚫</span><span class="weapon-ban-label">特殊弾薬SR</span></li>
+              <li><span class="weapon-ban-icon" aria-hidden="true">🚫</span><span class="weapon-ban-label">倍スコ</span></li>
+              <li><span class="weapon-ban-icon" aria-hidden="true">🚫</span><span class="weapon-ban-label">デュアル武器</span></li>
+              <li><span class="weapon-ban-icon" aria-hidden="true">🚫</span><span class="weapon-ban-label">単発AR</span></li>
+              <li><span class="weapon-ban-icon" aria-hidden="true">🚫</span><span class="weapon-ban-label">ロケラン類</span></li>
+              <li><span class="weapon-ban-icon" aria-hidden="true">🚫</span><span class="weapon-ban-label">C4・テルミット</span></li>
+              <li><span class="weapon-ban-icon" aria-hidden="true">🚫</span><span class="weapon-ban-label">戦車</span></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+      <div class="how-it-works"><h2 class="section-title">ハンディポイントの計算</h2><p><strong>Aグループ × 2pt</strong><span aria-hidden="true">＋</span><strong>Bグループ × 1pt</strong><span aria-hidden="true">＝</span><strong>合計ハンディポイント</strong></p><p class="reference-note">それ以外のメンバーは0ptです。1人を複数の区分に重ねて数えないでください。</p></div>
+      <section class="common-rules" aria-labelledby="common-rules-title">
+        <h2 id="common-rules-title" class="section-title">共通ルール</h2>
+        <ul>
+          <li><strong class="important-rule-title">制限はチーム全員に適用</strong><span>判定された制限は、メンバー全員が守ってください。</span></li>
+          <li><strong class="important-rule-title">乗り物禁止は運転・同乗の両方</strong><span>スノーボードも含みます。</span></li>
+          <li><strong class="important-rule-title">サブ垢での制限回避は一発出禁</strong><span>別アカウントを使って制限を回避しないでください。</span></li>
+        </ul>
+        <a class="source-link" href="./assets/team-balance-guide.png?v=20261202-12" target="_blank" rel="noopener">チームバランスガイドを見る<span class="sr-only">（新しいタブで開きます）</span></a>
+      </section>
+    </section>
+    <noscript><p class="noscript">計算機能を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+  </main>
+
+  <footer class="site-footer"><p>SOLEIL CUP <span aria-hidden="true">/</span> ソレイユ杯</p><p>12月1日確定ルールに基づくチームバランスガイド</p></footer>
+</body>
+</html>
